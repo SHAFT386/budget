@@ -1,0 +1,27 @@
+SHAFT - ANDROID APP (offline)
+
+The app runs fully offline: data is stored on the phone (IndexedDB). No server is needed.
+
+GET THE APK - OPTION A: GitHub (no installs, about 5 minutes)
+1. Create a free GitHub account and a new empty repository.
+2. Upload every file in this folder (keep the folders: www, server, .github).
+3. Open the repository's Actions tab. "Build Shaft APK" runs automatically (or press Run workflow).
+4. When it finishes, open the run and download the "shaft-apk" artifact. Unzip it: app-debug.apk.
+5. Copy app-debug.apk to the phone, open it, and allow "Install unknown apps" when asked.
+
+GET THE APK - OPTION B: on your computer
+Install Node 20, JDK 17 and Android Studio (for the Android SDK), then:
+  npm install
+  npx cap add android
+  npx cap sync android
+  cd android && gradlew assembleDebug
+APK: android/app/build/outputs/apk/debug/app-debug.apk
+
+BEFORE YOU BUILD
+- Replace www/logo.jpeg with your real logo (this folder has a plain placeholder).
+- Replace www/icon-512.png with your real app icon (512x512). The placeholder is a blue "S".
+
+OPTIONAL: SYNC TO YOUR MYSQL SERVER
+Offline-only is the default. To also sync, host the "server" folder (api/ + database.sql) on a PHP/MySQL host,
+then set SERVER_URL at the top of www/js/app.js, e.g. const SERVER_URL = 'https://yourdomain.com/shaft';
+Use HTTPS. The server's api.php already allows requests from the app.

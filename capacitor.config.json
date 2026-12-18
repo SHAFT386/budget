@@ -1,0 +1,7 @@
+{
+  "appId": "com.shaft.app",
+  "appName": "Shaft",
+  "webDir": "www",
+  "backgroundColor": "#f1f7fd",
+  "android": { "allowMixedContent": true }
+}
